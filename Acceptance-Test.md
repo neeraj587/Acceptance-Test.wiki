@@ -290,3 +290,19 @@ We are not going to run all your test cases from Eclipse. We are going to be run
 <kbd>
   <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/test_cmd.png" height="300">
 </kbd>
+
+# 6. Tag, Background, and Hooks
+
+A tag is just a value attached to a Cucumber construct. Attaching a tag, helps you organize your Cucumber constructs because you can filter a feature or scenario based on tag value or values.
+<br>
+A common practical application is to test a subset of features or scenarios in a build process. Perhaps you have a specific set of features that take a long time to run and you want to filter those out from your continuous build process. You could include those features in a specialized nightly build process by applying tag-based filter.
+
+* OR, AND, and not operations in tags
+
+* Maven test with tags : <kbd> mvn test -Dcucumber.options=" --tags '@RegualrTest'" </kbd>
+
+**Background** is something you add to a feature file, and it's syntactically very similar to a Scenario. The Background steps run before each Scenario in a feature file. Another important aspect of Background is that it is visible to all stakeholders, because it's part of your Gherkin feature file.
+<br>
+Follow a demo on screen.
+<br>
+If you have worked with unit testing tools before, you have probably seen setup and teardown methods. That's exactly what Cucumber Hooks use. Cucumber Hooks are classes that contain methods that have special annotations, namely before and after, and those methods execute before or after each scenario.
