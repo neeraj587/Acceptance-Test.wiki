@@ -118,7 +118,7 @@ the example of this exercise -> list of ** feature files**.
 3. Analyze and understand the result.
 
 <kbd>
-  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/feature_result.png" height="300">
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/feature result.png" height="300">
 </kbd>
 
 ### Write step definition
@@ -254,7 +254,7 @@ public class RestaurantMenuItem {
 7. Run as a feature and analyze the result:
 
 <kbd>
-  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/final_run.png" height="300">
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/full_run.png" height="300">
 </kbd>
 
 # 6. Test Runner
