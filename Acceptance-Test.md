@@ -53,4 +53,115 @@ BDD is a way for software teams to work that closes the gap between business peo
 
 For more please take a reference from [here](https://cucumber.io/docs/bdd/).
 
+# 4. Cucumber Workflow
 
+Before we add cucumber artifacts to our Eclipse project, let's discuss an imaginary user story. This will give you a better understanding of where cucumber fits into the software development life cycle.
+
+**The System**
+* EatMore is a small but fast growing restaurant chain.
+*  A team of developers, business analysts and QA testers are focused on building a website for this restaurant chain.
+
+For such a system, what do you think will be the user stories they will be talking about?
+<br>
+What type of users would benefit from this website? 
+
+**The Domain**
+A problem domain is defined as a list of business objects or more specifically, business object types that we talk about in our focused area of a business problem.
+<br>
+In our example, we will probably be talking about things such as server, bartender, chef, food item, menu, payment, tax, gratuity, discount, inventory, and so on. 
+
+**Key Players**
+
+**User Story:**
+As a manager, I should be able to add a menu item to my restaurant location's menu.
+
+**Conditions of Satisfaction**
+The manager should be able to add a menu item with name, description, price, and calories.
+
+**Step Definition**
+Define steps for specific meu item. e.g. Name: cucumber salad; price: 10$; Description: ______
+
+User story -> Examples -> Business rules
+
+the example of this exercise -> list of ** feature files**.
+
+# 5. Writing sample test
+
+### Write feature file
+
+1. Add a feature package in your test folder and create a feature file name _menuManagement.feature_.
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/feature_add.png" height="300">
+</kbd>
+
+  * Add the following feature in the file:
+
+<kbd> 
+  Feature: Menu Management
+
+    Scenario: Add a menu item
+
+    Given I have a menu item with name "Cucumber Sandwich" and price 20
+    When I add that menu item
+    Then Menu Item with name "Cucumber Sandwich" should be added
+</kbd>
+
+  * Important points to notice: name of the file and order of the terms.
+
+2. Run the feature file:
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/feature_run.png" height="300">
+</kbd>
+
+3. Analyze and understand the result.
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/feature_result.png" height="300">
+</kbd>
+
+### Write step definition
+
+1. Create a package stepDefinition as follows:
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/stepDefinition.png" height="300">
+</kbd>
+
+2. Create a simple java class with name MenuManagementSteps as follows:
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/step_class.png" height="300">
+</kbd>
+
+3. Write the following step definition:
+
+<kbd>
+  	@Given("I have a menu item with name {string} and price {int}   \\/\\/represent precondition")
+
+	  public void i_have_a_menu_item_with_name_and_price_represent_precondition(String string, Integer int1) {
+	      // Write code here that turns the phrase above into concrete actions
+	      throw new io.cucumber.java.PendingException();
+	}
+
+	@When("I add that menu item                                             \\/\\/action")
+	  public void i_add_that_menu_item_action() {
+	      // Write code here that turns the phrase above into concrete actions
+	      throw new io.cucumber.java.PendingException();
+	}
+
+	@Then("Menu Item with name {string} should be added          \\/\\/result")
+	  public void menu_item_with_name_should_be_added_result(String string) {
+	      // Write code here that turns the phrase above into concrete actions
+	      throw new io.cucumber.java.PendingException();
+	}
+</kbd>
+
+4. Observe a few things such as: Name of the method, annotation, values inside the annotation.
+
+5. Run and analyze the exception:
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/feature_exception.png" height="300">
+</kbd>
