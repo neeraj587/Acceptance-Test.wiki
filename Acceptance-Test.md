@@ -165,3 +165,94 @@ the example of this exercise -> list of ** feature files**.
 <kbd>
   <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/feature_exception.png" height="300">
 </kbd>
+
+6. Write the logic for step definition and source class for it.
+<kbd>
+	  public void i_have_a_menu_item_with_name_and_price_represent_precondition(String newMenuItemName,Integer price) {
+		  
+            RestaurantMenuItem NewMenuItem;
+		  
+            NewMenuItem = RestaurantMenuItem(newMenuItemName, "", price);
+	  }
+</kbd>
+
+
+  * Add a class RestaurantMenuItem and RestaurantMenu as source class with the following logic
+<kbd>
+
+public class RestaurantMenuItem {
+	
+	private String MenuItemName;
+	
+	
+	public RestaurantMenuItem(String menuItemName, String description, int price) {
+		super();
+		MenuItemName = menuItemName;
+		Description = description;
+		Price = price;
+	}
+	public String getDescription() {
+		return Description;
+	}
+	public void setDescription(String description) {
+		Description = description;
+	}
+	public int getPrice() {
+		return Price;
+	}
+	public void setPrice(int price) {
+		Price = price;
+	}
+	public String getMenuItemName() {
+		return MenuItemName;
+	}
+	private String Description;
+	private int Price;
+	
+	@Override
+    public boolean equals(Object obj) {
+         if ((obj == null)
+        		 || (getClass() != obj.getClass())) {
+             return false;
+         }
+         
+         RestaurantMenuItem OtherMenuItem = (RestaurantMenuItem) obj;
+
+         return (OtherMenuItem.getMenuItemName()).equals(this.MenuItemName);
+
+    }
+
+}
+
+</kbd>
+
+    public class RestaurantMenu {
+
+	  ArrayList<RestaurantMenuItem> MenuItems = new ArrayList<RestaurantMenuItem>();
+
+	
+	  public boolean addMenuItem(RestaurantMenuItem newMenuItem) {
+		  if (DoesItemExist(newMenuItem)) {
+			  throw new IllegalArgumentException("Duplicate Item");
+		  }
+				  return MenuItems.add(newMenuItem);
+	  }
+	
+	  public boolean DoesItemExist(RestaurantMenuItem newMenuItem) {
+		  boolean Exists = false;
+		  if (MenuItems.contains(newMenuItem)) {
+			  Exists = true;
+		  }
+		  return Exists;
+	  }
+
+	
+  }
+
+</kbd>
+
+7. Run as a feature and analyze the result:
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/final_run.png" height="300">
+</kbd>
