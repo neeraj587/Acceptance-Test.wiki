@@ -256,3 +256,37 @@ public class RestaurantMenuItem {
 <kbd>
   <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/final_run.png" height="300">
 </kbd>
+
+# 6. Test Runner
+
+We are not going to run all your test cases from Eclipse. We are going to be running those from a tool like Maven and we need a test runner file to do that. So let's implement that.
+
+1. Add a package name <kbd>testrunners</kbd> and add a class named <kbd>MenuManagementTest</kbd> as follows:
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/test_runner.png" height="300">
+</kbd>
+
+  * Add the following code:
+
+<kbd>
+
+  @RunWith(Cucumber.class)
+
+  @CucumberOptions(
+
+		  features= {"src/test/java/com/cucumberECSE429/features"},
+		  glue = {"stepDefinition"},
+		  plugin= {"pretty"}
+  )
+  public class MenuManagementTest {
+	
+
+  }
+</kbd>
+
+2. Go to your cmd and change the directory to your project and run <kbd> mvn test </kbd>:
+
+<kbd>
+  <img style="opacity: 0.5;;" src="https://github.com/McGill-ECSE429-Fall2021/tutorials-public/blob/main/figs/test_cmd.png" height="300">
+</kbd>
