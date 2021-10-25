@@ -305,4 +305,5 @@ A common practical application is to test a subset of features or scenarios in a
 <br>
 Follow a demo on screen.
 <br>
-If you have worked with unit testing tools before, you have probably seen setup and teardown methods. That's exactly what Cucumber Hooks use. Cucumber Hooks are classes that contain methods that have special annotations, namely before and after, and those methods execute before or after each scenario.
+<br>
+If you have worked with unit testing tools before, you have probably seen setup and teardown methods. That's exactly what Cucumber **Hooks** use. Cucumber Hooks are classes that contain methods that have special annotations, namely before and after, and those methods execute before or after each scenario.
